@@ -25,7 +25,7 @@ export default function PrivacyPage() {
       <p>The site is hosted on Vercel. Like any web host, Vercel handles the requests for the pages, fonts and scripts, which includes your IP address and browser, and keeps standard logs for running the service. See <a href="https://vercel.com/legal/privacy-policy" className="link">Vercel’s privacy policy</a>. Wraipped adds no tracking of its own.</p>
 
       <h2>The Claude versions</h2>
-      <p>The Claude Code plugin and kit run a script on your computer; Claude only sees the counts and chat titles that script prints. In the Claude app, the export you attach is uploaded to that chat under your Claude account, like any other attachment. Details on <Link href="/claude" className="link">the Claude page</Link>.</p>
+      <p>The Claude Code plugin and kit run the Wraipped CLI on your computer: the plugin downloads it once from npm, the kit has it inside. The CLI keeps a working copy of your chats in a .wraipped folder where you ran it, until you ask Claude to clean up or delete the folder. Claude only sees the counts and chat titles the CLI prints, and those reach Anthropic as part of your Claude conversation. In the Claude app, the export you attach is uploaded to that chat under your Claude account, like any other attachment. Details on <Link href="/claude" className="link">the Claude page</Link>.</p>
 
       <h2>Check it yourself</h2>
       <p>Open your browser’s developer tools, go to the Network tab and drop your export: no request carries it. Or read the code on <a href={SITE.github} className="link">GitHub</a>.</p>
