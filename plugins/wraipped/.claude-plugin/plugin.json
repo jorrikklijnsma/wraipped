@@ -1,5 +1,6 @@
 {
   "name": "wraipped",
+  "displayName": "Wraipped",
   "version": "1.0.1",
   "description": "Your year with ChatGPT or Claude as a Spotify Wrapped-style story with its own soundtrack. Claude finds the facts only you have and writes them in. Reads your export on your computer.",
   "author": {
@@ -7,6 +8,9 @@
     "url": "https://jorrikklijnsma.com"
   },
   "homepage": "https://wraipped.com/claude",
+  "documentationUrl": "https://wraipped.com/claude#plugin",
+  "supportUrl": "https://github.com/jorrikklijnsma/wraipped/issues",
+  "privacyPolicyUrl": "https://wraipped.com/privacy",
   "repository": "https://github.com/jorrikklijnsma/wraipped",
   "license": "MIT",
   "keywords": [
