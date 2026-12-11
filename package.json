@@ -1,6 +1,6 @@
 {
-  "name": "wraipped",
-  "version": "1.0.0",
+  "name": "wraipped-monorepo",
+  "version": "1.0.1",
   "private": true,
   "description": "Wraipped: your year with ChatGPT or Claude, Spotify Wrapped-style. Read between the lines.",
   "type": "module",
@@ -16,12 +16,13 @@
     "dev": "npm run dev -w @wraipped/web",
     "build": "npm run build:player && npm run build:cli && npm run build:plugin && npm run build -w @wraipped/web",
     "build:player": "npm run build -w @wraipped/player",
-    "build:cli": "npm run build -w @wraipped/cli",
+    "build:cli": "npm run build -w wraipped",
     "build:plugin": "node scripts/build-plugin.mjs",
     "test": "TZ=UTC vitest run",
     "typecheck": "tsc -p tsconfig.json && tsc -p apps/web/tsconfig.json --noEmit",
     "fixtures": "TZ=UTC tsx scripts/make-fixtures.ts",
-    "validate:plugin": "claude plugin validate --strict ./plugins/wraipped && claude plugin validate ."
+    "validate:plugin": "claude plugin validate --strict ./plugins/wraipped && claude plugin validate .",
+    "publish:cli": "npm run build:player && npm publish -w wraipped --access public"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

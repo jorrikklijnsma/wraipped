@@ -15,9 +15,9 @@ Wraipped has one rule that shapes everything: the user's chats never leave their
  conductor, video and image export        fills the player template with the JSON
               │                                    │
    ┌──────────┴──────────┐                         ▼
-   ▼                     ▼               plugins/wraipped (Claude Code)
- apps/web            standalone HTML     claude-code-kit (Claude Code, no plugin)
- wraipped.com        (player.html)       wraipped-skill.zip (Claude app)
+   ▼                     ▼               npm: wraipped  <- plugins/wraipped (npx)
+ apps/web            standalone HTML     claude-code-kit (bundled CLI)
+ wraipped.com        (player.html)       wraipped-skill.zip (bundled CLI)
 ```
 
 ## packages/core
@@ -52,12 +52,14 @@ Routes: `/` home, `/make` generator, `/demo` example year, `/guide` export help,
 
 ## The Claude versions
 
-One skill source, `plugins/wraipped/skills/make/`, ships three ways:
+One skill template, `packages/cli/skill/SKILL.md`, ships three ways:
 
 | Surface | What the user installs | Skill name | Command |
 | --- | --- | --- | --- |
-| Claude Code plugin | `wraipped@wraipped` from this repo's marketplace | `make` | `/wraipped:make` |
-| Claude Code kit | the `claude-code-kit` folder | `wraipped` | `/wraipped` |
-| Claude app | `wraipped-skill.zip`, uploaded in Customize > Skills | `wraipped` | ask for it |
+| Surface | What the user installs | Skill name | Runs the CLI | Command |
+| --- | --- | --- | --- | --- |
+| Claude Code plugin | `wraipped@wraipped` from this repo's marketplace or Anthropic's directory | `make` | `npx --yes wraipped@<version>` | `/wraipped:make` |
+| Claude Code kit | the `claude-code-kit` folder | `wraipped` | bundled `scripts/wraipped.mjs` | `/wraipped` |
+| Claude app | `wraipped-skill.zip`, uploaded in Customize > Skills | `wraipped` | bundled `scripts/wraipped.mjs` | ask for it |
 
-`scripts/build-plugin.mjs` copies the player into the plugin, mirrors the skill into the kit (renamed to `wraipped`), syncs versions and writes the release zips. See [claude.md](claude.md) for what Claude can and can't see.
+The plugin holds no code because Anthropic's directory refuses scripts from publishers that aren't Verified organizations; see [claude.md](claude.md). `scripts/build-plugin.mjs` renders both skill versions, copies the CLI and player into the kit, syncs one version everywhere and writes the release zips. [claude.md](claude.md) covers what Claude can and can't see.

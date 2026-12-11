@@ -14,5 +14,8 @@ apps/web/public/downloads/
 wraipped-*.html
 !packages/**/wraipped-*.html
 
+# Release notes, launch posts and other material that stays off GitHub
+private/
+
 # Test output
 fixtures/out/

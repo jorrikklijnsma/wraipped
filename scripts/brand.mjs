@@ -3,8 +3,9 @@
 // Text is converted to outlines with opentype.js, so no asset depends on installed fonts.
 // Run: node scripts/brand.mjs   (needs rsvg-convert and ImageMagick for PNG and ICO)
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -169,10 +170,17 @@ const social = {
   'marketing/assets/social-story.svg': card(1080, 1920, { bg: C.ink, fg: C.paper, accent: C.lime, title: ['Your year', 'with AI.', 'Read between', 'the lines.'], titleSize: 128 }),
   'marketing/assets/linkedin-banner.svg': card(1584, 396, { bg: C.paper, fg: C.ink, accent: C.ultra, title: ['Your year with AI,', 'read between the lines.'], titleSize: 64 }),
 };
-for (const [f, svg] of Object.entries(social)) {
-  writeFileSync(out(f), svg);
-  const m = svg.match(/width="(\d+)" height="(\d+)"/);
-  png(join(ROOT, f), out(f.replace('.svg', '.png')), Number(m[1]), Number(m[2]));
+// Only the PNGs live in the repo. The SVG sources go to a temporary folder and are deleted after.
+const tmp = mkdtempSync(join(tmpdir(), 'wraipped-social-'));
+try {
+  for (const [f, svg] of Object.entries(social)) {
+    const src = join(tmp, f.split('/').pop());
+    writeFileSync(src, svg);
+    const m = svg.match(/width="(\d+)" height="(\d+)"/);
+    png(src, out(f.replace('.svg', '.png')), Number(m[1]), Number(m[2]));
+  }
+} finally {
+  rmSync(tmp, { recursive: true, force: true });
 }
 
 /* ---------- fonts with their licenses ---------- */

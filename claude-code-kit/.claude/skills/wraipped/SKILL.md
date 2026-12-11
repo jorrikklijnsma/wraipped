@@ -7,7 +7,7 @@ allowed-tools: Bash(node "${CLAUDE_SKILL_DIR}/scripts/wraipped.mjs" *)
 
 # Make a Wraipped
 
-The user wants their year with ChatGPT or Claude as a short animated story with music: 52 lines, one per week, that bend into their numbers. A bundled script does all the reading and counting. Your part is what a script can't do: find two or three facts that belong to this person, word them well, and hand over the finished page. Keep the user's effort at zero: don't ask anything you can find out with the commands below.
+The user wants their year with ChatGPT or Claude as a short animated story with music: 52 lines, one per week, that bend into their numbers. The Wraipped CLI does all the reading and counting. Your part is what a script can't do: find two or three facts that belong to this person, word them well, and hand over the finished page. Keep the user's effort at zero: don't ask anything you can find out with the commands below.
 
 ## The command
 
@@ -23,14 +23,14 @@ If `node` is missing, say that this needs Node.js 18 or newer (nodejs.org), or p
 
 ## 1. Find the export
 
-- A path in the request ($ARGUMENTS) or an attached file wins. In the Claude app, attached files are in `/mnt/user-data/uploads`.
+- A path the user gave, or a file they attached, wins. In the Claude app, attached files are in `/mnt/user-data/uploads`.
 - Otherwise run `W find`. It checks the current folder (and its `exports` folder), the Claude app uploads, Downloads and Desktop.
 - One export: use it. Several: take the newest of each app (a ChatGPT and a Claude export can be combined in one build) and say which ones you used.
 - None: give the user the two-line instructions `find` printed and stop. Exports arrive by email, so there is nothing more to do until it lands.
 
 ## 2. Build
 
-Run `W build <path> [<second path>]`. It prints a summary: totals, the top words in chat titles, and every page with its text. Read it.
+Run `W build <path>`, or `W build <path> <second path>` for two exports. It prints a summary: totals, the top words in chat titles, and every page with its text. Read it.
 
 ## 3. Find personal facts (the reason this skill exists)
 

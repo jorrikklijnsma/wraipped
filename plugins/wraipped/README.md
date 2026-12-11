@@ -19,16 +19,10 @@ Say "make my Wraipped", or run `/wraipped:make` with the path to your export. Cl
 
 No export yet? ChatGPT: Settings > Data controls > Export data. Claude: Settings > Privacy > Export data. Both email you a download link. More help: https://wraipped.com/guide
 
-## What's inside
+## How it works
 
-| Path | What it is |
-| --- | --- |
-| `skills/make/SKILL.md` | The instructions Claude follows |
-| `skills/make/scripts/wraipped.mjs` | The CLI that reads the export and fills the template (bundled, no install) |
-| `skills/make/assets/player.html` | The player: animation, music and video export in one file |
-
-Both generated files are built from `packages/cli` and `packages/player` with `npm run build`. Don't edit them by hand.
+The plugin is one skill: instructions for Claude, nothing else. The reading and counting is done by the `wraipped` CLI, which the skill runs with npx at a pinned version (the same version as this plugin). Its source is in this repository under `packages/cli`, and the package is on npmjs.com/package/wraipped. It needs Node.js 18 or newer.
 
 ## Privacy
 
-The export is read on your computer. A copy of your chats sits in `.wraipped/` in the folder you ran it from, until you ask Claude to clean up or delete the folder. Nothing talks to the network.
+The CLI reads your export on your computer and never touches the network. npx downloads the package once from npm. A copy of your chats sits in `.wraipped/` in the folder you ran it from, until you ask Claude to clean up or delete the folder.

@@ -1,6 +1,6 @@
 {
   "name": "wraipped",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Your year with ChatGPT or Claude as a Spotify Wrapped-style story with its own soundtrack. Claude finds the facts only you have and writes them in. Reads your export on your computer.",
   "author": {
     "name": "Jorrik Klijnsma",

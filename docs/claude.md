@@ -7,7 +7,7 @@ The website writes the story from numbers. The Claude versions add the one thing
 | | Claude app | Claude Code plugin | Claude Code kit |
 | --- | --- | --- | --- |
 | Install | Upload `wraipped-skill.zip` in Customize > Skills | `claude plugin marketplace add jorrikklijnsma/wraipped`, then `claude plugin install wraipped@wraipped` | Download or clone `claude-code-kit/` |
-| Needs | Code execution on (Settings > Capabilities), any plan | Claude Code | Claude Code |
+| Needs | Code execution on (Settings > Capabilities), any plan | Claude Code, Node.js 18+ | Claude Code, Node.js 18+ |
 | The export | Attached to the chat | Found in the current folder, Downloads or Desktop | Put in `exports/` |
 | Start | "Make my Wraipped" in a new chat, not in a Project | "Make my Wraipped" or `/wraipped:make <path>` | `claude "Make my Wraipped"` in the folder |
 | Result | `wraipped-<year>.html` in the chat's outputs, to download | `wraipped-<year>.html`, opened in the browser | same as the plugin |
@@ -38,9 +38,24 @@ Where the data goes:
 - Warm or funny, never mean.
 - Field limits: label under 48 characters, value 8 characters or fewer (it is drawn into the lines), caption under 70 characters.
 
+## Where the CLI comes from
+
+Anthropic's plugin directory takes only Markdown, JSON, YAML, text and images from publishers that aren't Verified organizations: no scripts, no HTML, no `allowed-tools` beyond Read, Grep, Glob and LS, at most 500 KiB of non-image files. So the plugin is one SKILL.md, and the CLI is published to npm as [`wraipped`](https://www.npmjs.com/package/wraipped). The skill runs it as `npx --yes wraipped@<version>`, pinned to the plugin's own version, so a plugin release and a CLI release always move together.
+
+The kit and the Claude app skill keep the CLI and the player inside the skill folder. They work offline and never touch npm.
+
+`scripts/test/plugin-directory.test.ts` checks the plugin folder against those directory rules on every `npm test`.
+
 ## Changing the skill
 
-Edit `plugins/wraipped/skills/make/SKILL.md`, then `npm run build:plugin`. That mirrors it into the kit (renamed to `wraipped`) and rebuilds the zips. The CLI source is `packages/cli/src/wraipped.ts`; `npm run build:cli` bundles it into the plugin.
+Edit the template `packages/cli/skill/SKILL.md`, then `npm run build:plugin`. It writes the plugin version (named `make`, calls npx) and the kit version (named `wraipped`, calls the bundled script), and rebuilds the zips. The CLI source is `packages/cli/src/wraipped.ts`; `npm run build:cli` bundles it with the player into `packages/cli/dist`.
+
+## Releasing a new version
+
+1. Bump `version` in the root `package.json`.
+2. `npm run build && npm test`. The build copies the version into the CLI package, both manifests and the npx line in the plugin's SKILL.md.
+3. `npm run publish:cli` (needs `npm login` once). Publish before you push: the plugin on GitHub points at this version from the moment it lands.
+4. Commit and push. Plugin users get it with `claude plugin marketplace update wraipped`.
 
 Test a change in Claude Code without publishing:
 

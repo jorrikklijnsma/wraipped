@@ -1195,11 +1195,11 @@ function set(pos, opt) {
   console.log(`${key} = ${text}`);
 }
 function template() {
-  for (const rel of ["../assets/player.html", "../../../plugins/wraipped/skills/make/assets/player.html", "../../player/dist/standalone/index.html"]) {
+  for (const rel of ["./player.html", "../assets/player.html", "../../player/dist/standalone/index.html"]) {
     const p = new URL(rel, import.meta.url);
     if (existsSync(p)) return readFileSync(p, "utf8");
   }
-  throw new WrappedError("unreadable", "The player template is missing. Reinstall the plugin, or run `npm run build` in the repo.");
+  throw new WrappedError("unreadable", "The player template is missing. Run it with `npx wraipped@latest`, or run `npm run build` in the repo.");
 }
 function render(opt) {
   const w = rebuild(loadWrapped());

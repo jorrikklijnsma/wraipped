@@ -2,35 +2,34 @@
 name: make
 description: Make the user's Wraipped, a Spotify Wrapped-style animated story of their year with ChatGPT or Claude, from their data export. Use when the user asks for their Wraipped, AI Wrapped, ChatGPT or Claude wrapped, a year recap or stats of their AI use, or shares a ChatGPT or Claude export zip.
 argument-hint: "[path to the export zip or folder]"
-allowed-tools: Bash(node "${CLAUDE_SKILL_DIR}/scripts/wraipped.mjs" *)
 ---
 
 # Make a Wraipped
 
-The user wants their year with ChatGPT or Claude as a short animated story with music: 52 lines, one per week, that bend into their numbers. A bundled script does all the reading and counting. Your part is what a script can't do: find two or three facts that belong to this person, word them well, and hand over the finished page. Keep the user's effort at zero: don't ask anything you can find out with the commands below.
+The user wants their year with ChatGPT or Claude as a short animated story with music: 52 lines, one per week, that bend into their numbers. The Wraipped CLI does all the reading and counting. Your part is what a script can't do: find two or three facts that belong to this person, word them well, and hand over the finished page. Keep the user's effort at zero: don't ask anything you can find out with the commands below.
 
 ## The command
 
-Every step runs the bundled script with Node:
+Every step runs the Wraipped CLI from npm with npx:
 
 ```
-node "${CLAUDE_SKILL_DIR}/scripts/wraipped.mjs" <command>
+npx --yes wraipped@1.0.1 <command>
 ```
 
-Below, `W` stands for that whole prefix. If `${CLAUDE_SKILL_DIR}` was not replaced with a real path (the Claude app does not replace it), use the folder this SKILL.md is in, for example `node /mnt/skills/user/wraipped/scripts/wraipped.mjs`.
+Below, `W` stands for `npx --yes wraipped@1.0.1`. The first run downloads the package (under 1 MB) from npmjs.com, after that npx uses its cache. The CLI itself never touches the network.
 
-If `node` is missing, say that this needs Node.js 18 or newer (nodejs.org), or point to wraipped.com, which does the same in the browser with nothing to install. Stop there.
+It needs Node.js 18 or newer. If `node --version` fails or prints an older version, tell the user to install Node.js from nodejs.org, or to use wraipped.com, which does the same in the browser with nothing to install. Stop there.
 
 ## 1. Find the export
 
-- A path in the request ($ARGUMENTS) or an attached file wins. In the Claude app, attached files are in `/mnt/user-data/uploads`.
+- A path the user gave, or a file they attached, wins. In the Claude app, attached files are in `/mnt/user-data/uploads`.
 - Otherwise run `W find`. It checks the current folder (and its `exports` folder), the Claude app uploads, Downloads and Desktop.
 - One export: use it. Several: take the newest of each app (a ChatGPT and a Claude export can be combined in one build) and say which ones you used.
 - None: give the user the two-line instructions `find` printed and stop. Exports arrive by email, so there is nothing more to do until it lands.
 
 ## 2. Build
 
-Run `W build <path> [<second path>]`. It prints a summary: totals, the top words in chat titles, and every page with its text. Read it.
+Run `W build <path>`, or `W build <path> <second path>` for two exports. It prints a summary: totals, the top words in chat titles, and every page with its text. Read it.
 
 ## 3. Find personal facts (the reason this skill exists)
 

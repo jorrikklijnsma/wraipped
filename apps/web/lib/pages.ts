@@ -1,4 +1,4 @@
-/** The example year's pages, rendered with the player's renderCard (see "Site media" in docs/release.md). Shown on the home page. */
+/** The example year's pages, rendered with the player's renderCard at 1080 × 1920 and saved as 540 × 960 WebP. Shown on the home page. */
 export const PAGES: { file: string; name: string; note: string; alt: string }[] = [
   { file: '01-cold.webp', name: 'Your year in lines', note: '52 lines, one for every week.', alt: 'Opening page: 52 horizontal lines on paper' },
   { file: '02-year.webp', name: 'Every week', note: 'Busy weeks swell, breaks go thin.', alt: 'Lines of different thickness, one per week of the year' },

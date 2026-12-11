@@ -6,17 +6,22 @@
   },
   "metadata": {
     "description": "Wraipped: your year with AI, read between the lines.",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "plugins": [
     {
       "name": "wraipped",
       "source": "./plugins/wraipped",
       "description": "Your year with ChatGPT or Claude as a Spotify Wrapped-style story with its own soundtrack, made from your data export on your computer.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "productivity",
       "homepage": "https://wraipped.com/claude",
-      "keywords": ["wrapped", "year in review", "chatgpt", "claude"]
+      "keywords": [
+        "wrapped",
+        "year in review",
+        "chatgpt",
+        "claude"
+      ]
     }
   ]
 }

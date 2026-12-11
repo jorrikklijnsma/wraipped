@@ -30,11 +30,11 @@ const WAYS: { id: string; icon: IconName; title: string; text: string }[] = [
 ];
 
 const FAQ = [
-  { q: 'What does Claude see?', a: <>Counts and chat titles. The bundled script reads the export and answers questions like “how many of your messages mention sourdough, per month”. The skill tells Claude never to open the chats themselves, and it never needs to.</> },
+  { q: 'What does Claude see?', a: <>Counts and chat titles. The Wraipped CLI reads the export and answers questions like “how many of your messages mention sourdough, per month”. The skill tells Claude never to open the chats themselves, and it never needs to.</> },
   { q: 'Which facts does it skip?', a: <>Anything about health, money, relationships, work conflicts, legal matters or other people’s private lives, even when it is your biggest theme. Every number comes from a count Claude ran, never an estimate.</> },
-  { q: 'Does my export go to Anthropic?', a: <>In Claude Code, no: the script runs on your computer and Claude only sees what the commands print. In the Claude app, the zip is uploaded to your chat like any attachment and opened in that chat’s sandbox, under your Claude account’s privacy settings. Prefer nothing leaves your laptop? Use the website or Claude Code.</> },
+  { q: 'Does my export go to Anthropic?', a: <>In Claude Code, no: the CLI runs on your computer and Claude only sees what the commands print. In the Claude app, the zip is uploaded to your chat like any attachment and opened in that chat’s sandbox, under your Claude account’s privacy settings. Prefer nothing leaves your laptop? Use the website or Claude Code.</> },
   { q: 'What do I get?', a: <>A single HTML file, wraipped-2026.html, with your story and soundtrack inside. Open it in Chrome, Edge or Safari. It has the same buttons as the website for the video and page images, and works offline.</> },
-  { q: 'Does it need Node.js?', a: <>Claude Code already runs on Node, so the plugin and the kit work out of the box. The Claude app’s sandbox has Node too.</> },
+  { q: 'Does it need Node.js?', a: <>For Claude Code, yes: Node.js 18 or newer, from <a className="link" href="https://nodejs.org">nodejs.org</a>. The plugin runs the <a className="link" href="https://www.npmjs.com/package/wraipped">wraipped</a> CLI with npx, which downloads it once (under 1 MB); the kit has the CLI inside. The Claude app’s sandbox already has Node.</> },
 ];
 
 export default function ClaudePage() {
@@ -80,7 +80,7 @@ export default function ClaudePage() {
           <div className="flex flex-col gap-5">
             <Icon name="plugin" size={36} />
             <h2 className="display text-[clamp(40px,4.6vw,64px)]">In Claude Code</h2>
-            <p className="text-lg text-ink/75">A plugin from the Wraipped marketplace on GitHub. It finds the export in your Downloads, so most people never type a path.</p>
+            <p className="text-lg text-ink/75">A plugin from the Wraipped marketplace on GitHub. It finds the export in your Downloads, so most people never type a path. Needs Node.js 18 or newer.</p>
           </div>
           <ol className="flex flex-col gap-8">
             <Step n={1}><p>Add the marketplace and install the plugin, from your terminal:</p><Code>{`claude plugin marketplace add ${SITE.githubRepo}\nclaude plugin install wraipped@wraipped`}</Code><p className="text-ink/70">Or inside Claude Code: <span className="font-mono">/plugin marketplace add {SITE.githubRepo}</span>, then <span className="font-mono">/plugin install wraipped@wraipped</span>.</p></Step>

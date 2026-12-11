@@ -318,11 +318,12 @@ function set(pos: string[], opt: Record<string, string | true>) {
 /* ---------- render ---------- */
 
 function template(): string {
-  for (const rel of ['../assets/player.html', '../../../plugins/wraipped/skills/make/assets/player.html', '../../player/dist/standalone/index.html']) {
+  // Next to the script (npm package), the skill layout (kit, Claude app), or the repo's own player build.
+  for (const rel of ['./player.html', '../assets/player.html', '../../player/dist/standalone/index.html']) {
     const p = new URL(rel, import.meta.url);
     if (existsSync(p)) return readFileSync(p, 'utf8');
   }
-  throw new WrappedError('unreadable', 'The player template is missing. Reinstall the plugin, or run `npm run build` in the repo.');
+  throw new WrappedError('unreadable', 'The player template is missing. Run it with `npx wraipped@latest`, or run `npm run build` in the repo.');
 }
 
 function render(opt: Record<string, string | true>) {
