@@ -63,6 +63,12 @@ describe('plugins/wraipped meets the directory rules for unverified publishers',
     for (const f of text.filter(x => x.endsWith('.md'))) expect(prose(read(f)).includes('@'), f).toBe(false);
   });
 
+  it('names no web addresses in Markdown (link fields in plugin.json carry them)', () => {
+    for (const f of text.filter(x => x.endsWith('.md'))) {
+      expect(read(f).match(/https?:\/\/\S+|\b[\w-]+\.(com|org|net|io|dev|ai|app)\b|[\w.+-]+@[\w-]+\.[a-z]{2,}\b/gi), f).toBeNull();
+    }
+  });
+
   it('pins the CLI to the plugin version', () => {
     const { version } = JSON.parse(read('.claude-plugin/plugin.json'));
     expect(read('skills/make/SKILL.md')).toContain(`npx --yes wraipped@${version}`);

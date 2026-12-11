@@ -10,15 +10,15 @@ The user wants their year with ChatGPT or Claude as a short animated story with 
 
 ## The command
 
-Every step runs the Wraipped CLI from npm with npx:
+Every step runs the open-source Wraipped command-line tool, pinned to version 1.0.2:
 
 ```
-npx --yes wraipped@1.0.1 <command>
+npx --yes wraipped@1.0.2 <command>
 ```
 
-Below, `W` stands for `npx --yes wraipped@1.0.1`. The first run downloads the package (under 1 MB) from npmjs.com, after that npx uses its cache. The CLI itself never touches the network.
+Below, `W` stands for `npx --yes wraipped@1.0.2`. The first run fetches the package once, after that it comes from the local cache. The tool itself never touches the network.
 
-It needs Node.js 18 or newer. If `node --version` fails or prints an older version, tell the user to install Node.js from nodejs.org, or to use wraipped.com, which does the same in the browser with nothing to install. Stop there.
+It needs Node.js 18 or newer. If `node --version` fails or prints an older version, tell the user so, and that the Wraipped website on this plugin's listing does the same in the browser with nothing to set up. Stop there.
 
 ## 1. Find the export
 

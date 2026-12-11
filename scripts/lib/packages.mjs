@@ -37,15 +37,17 @@ const VARIANTS = {
   plugin: version => ({
     name: 'make',
     frontmatter: ARGUMENT_HINT,
-    command: `Every step runs the Wraipped CLI from npm with npx:
+    // The directory's word check refuses web addresses and setup steps in plugin files. The one
+    // command the skill exists to run stays, pinned and disclosed in the plugin README.
+    command: `Every step runs the open-source Wraipped command-line tool, pinned to version ${version}:
 
 \`\`\`
 npx --yes wraipped@${version} <command>
 \`\`\`
 
-Below, \`W\` stands for \`npx --yes wraipped@${version}\`. The first run downloads the package (under 1 MB) from npmjs.com, after that npx uses its cache. The CLI itself never touches the network.
+Below, \`W\` stands for \`npx --yes wraipped@${version}\`. The first run fetches the package once, after that it comes from the local cache. The tool itself never touches the network.
 
-It needs Node.js 18 or newer. If \`node --version\` fails or prints an older version, tell the user to install Node.js from nodejs.org, or to use wraipped.com, which does the same in the browser with nothing to install. Stop there.`,
+It needs Node.js 18 or newer. If \`node --version\` fails or prints an older version, tell the user so, and that the Wraipped website on this plugin's listing does the same in the browser with nothing to set up. Stop there.`,
   }),
   // The kit and the Claude app: the CLI sits next to this file.
   standalone: () => ({

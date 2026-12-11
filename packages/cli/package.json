@@ -1,19 +1,40 @@
 {
   "name": "wraipped",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Your year with ChatGPT or Claude as a Wrapped-style story with music, from your data export. The CLI behind the Wraipped Claude plugin.",
   "type": "module",
-  "bin": { "wraipped": "dist/wraipped.mjs" },
-  "files": ["dist/wraipped.mjs", "dist/player.html", "README.md"],
-  "engines": { "node": ">=18" },
+  "bin": {
+    "wraipped": "dist/wraipped.mjs"
+  },
+  "files": [
+    "dist/wraipped.mjs",
+    "dist/player.html",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "node build.mjs",
     "prepublishOnly": "node build.mjs"
   },
-  "devDependencies": { "@wraipped/core": "*" },
-  "keywords": ["wrapped", "chatgpt", "claude", "year in review", "data export", "claude-code"],
+  "devDependencies": {
+    "@wraipped/core": "*"
+  },
+  "keywords": [
+    "wrapped",
+    "chatgpt",
+    "claude",
+    "year in review",
+    "data export",
+    "claude-code"
+  ],
   "homepage": "https://wraipped.com/claude",
-  "repository": { "type": "git", "url": "git+https://github.com/jorrikklijnsma/wraipped.git", "directory": "packages/cli" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jorrikklijnsma/wraipped.git",
+    "directory": "packages/cli"
+  },
   "bugs": "https://github.com/jorrikklijnsma/wraipped/issues",
   "author": "Jorrik Klijnsma (https://jorrikklijnsma.com)",
   "license": "MIT"
