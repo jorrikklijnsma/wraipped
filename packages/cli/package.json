@@ -1,0 +1,12 @@
+{
+  "name": "@wraipped/cli",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The CLI the Wraipped Claude plugin drives. Bundled into the plugin, no install needed.",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/wraipped.ts --bundle --platform=node --format=esm --target=node18 --outfile=../../plugins/wraipped/skills/make/scripts/wraipped.mjs --banner:js=\"// Wraipped CLI, bundled from packages/cli/src/wraipped.ts. Do not edit by hand.\""
+  },
+  "dependencies": { "@wraipped/core": "*" },
+  "license": "MIT"
+}

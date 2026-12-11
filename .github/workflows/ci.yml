@@ -1,0 +1,23 @@
+# Tests, types and a full build on every push and pull request.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+      # The plugin files are committed (Claude Code installs from git), so a build must not change them.
+      - name: Generated plugin files are up to date
+        run: git diff --exit-code -- plugins claude-code-kit

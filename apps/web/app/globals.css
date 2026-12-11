@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* The brand colours as the story shows them on screen (see brand/README.md). */
+@plugin "daisyui/theme" {
+  name: "wraipped";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #e2dcce;
+  --color-base-200: #d8d1c1;
+  --color-base-300: #cbc3b1;
+  --color-base-content: #010101;
+  --color-primary: #010101;
+  --color-primary-content: #e2dcce;
+  --color-secondary: #030bff;
+  --color-secondary-content: #e2dcce;
+  --color-accent: #90ff0c;
+  --color-accent-content: #010101;
+  --color-neutral: #0a0a0a;
+  --color-neutral-content: #e2dcce;
+  --color-info: #030bff;
+  --color-info-content: #e2dcce;
+  --color-success: #90ff0c;
+  --color-success-content: #010101;
+  --color-warning: #ff73a2;
+  --color-warning-content: #010101;
+  --color-error: #ff1206;
+  --color-error-content: #010101;
+  --radius-selector: 2rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "Inter Tight", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-display: "Unbounded", "Arial Black", sans-serif;
+  --color-paper: #e2dcce;
+  --color-ink: #010101;
+  --color-ultra: #030bff;
+  --color-lime: #90ff0c;
+  --color-pink: #ff73a2;
+  --color-verm: #ff1206;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  ::selection { background: var(--color-lime); color: var(--color-ink); }
+}
+
+@layer components {
+  /* Small caps-style labels: the mono voice of the brand. */
+  .kicker { @apply font-mono text-[12px] tracking-[0.22em] uppercase; }
+  /* Huge, tight headlines. */
+  .display { @apply font-semibold tracking-[-0.055em] leading-[0.9]; text-wrap: balance; }
+  .lede { @apply font-semibold tracking-[-0.02em] leading-[1.22]; text-wrap: pretty; }
+  /* The line motif: one line per week. */
+  .lines { background: repeating-linear-gradient(currentColor 0 3px, transparent 3px 14px); }
+  .lines-drift { animation: lines-drift 4s ease-in-out infinite alternate; }
+  @keyframes lines-drift { to { background-position: 0 14px; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lines-drift { animation: none; }
+  html { scroll-behavior: auto; }
+}

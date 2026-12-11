@@ -1,0 +1,114 @@
+/*
+ * Wraipped experience. Desktop first: the story sits in a 9:16 screen next to a rail with the pages,
+ * controls and downloads. Below 900px wide the screen fills the phone and the rail folds into a sheet.
+ * The screen's own sizes are container units, so it scales from a phone to a 4K monitor.
+ */
+.wx-root {
+  --wx-paper: #e2dcce;
+  --wx-ink: #010101;
+  --wx-lime: #90ff0c;
+  --wx-sans: "Inter Tight", system-ui, sans-serif;
+  --wx-mono: "Geist Mono", ui-monospace, monospace;
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  font-family: var(--wx-sans); color: var(--wx-ink); background: var(--wx-paper);
+  -webkit-tap-highlight-color: transparent;
+}
+.wx-root *, .wx-root *::before, .wx-root *::after { box-sizing: border-box; }
+.wx-root button { font: inherit; color: inherit; }
+.wx-root :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.wx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- ready ---------- */
+.wx-ready { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); height: 100%; animation: wx-enter .6s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes wx-enter { from { opacity: 0; transform: translateY(12px); } }
+.wx-ready-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 22px; padding: clamp(28px, 6vw, 104px); }
+.wx-kicker { font: 400 13px var(--wx-mono); letter-spacing: .22em; }
+.wx-ready h1 { margin: 0; font-weight: 600; font-size: clamp(52px, 7.2vw, 128px); line-height: .9; letter-spacing: -.055em; text-wrap: balance; }
+.wx-lede { margin: 0; font-weight: 600; font-size: clamp(19px, 1.6vw, 26px); line-height: 1.25; letter-spacing: -.02em; max-width: 30ch; }
+.wx-play { display: flex; align-items: center; gap: 22px; margin-top: 12px; padding: 0; background: none; border: 0; cursor: pointer; font-weight: 600 !important; font-size: clamp(28px, 2.4vw, 40px) !important; letter-spacing: -.035em; }
+.wx-play i { width: 104px; height: 104px; border-radius: 50%; background: var(--wx-ink); display: grid; place-items: center; transition: transform .2s; animation: wx-pulse 1.6s ease-in-out infinite; }
+.wx-play:hover i { transform: scale(1.06); animation: none; }
+.wx-play i::after { content: ""; margin-left: 7px; border-left: 26px solid var(--wx-paper); border-top: 16px solid transparent; border-bottom: 16px solid transparent; }
+@keyframes wx-pulse { 50% { transform: scale(.94); } }
+.wx-hint { margin: 0; font: 400 13px/1.6 var(--wx-mono); letter-spacing: .03em; max-width: 46ch; }
+.wx-row { display: flex; gap: 28px; flex-wrap: wrap; }
+.wx-link { padding: 0; background: none; border: 0; cursor: pointer; font: 400 13px var(--wx-mono) !important; letter-spacing: .05em; text-decoration: underline; text-underline-offset: 4px; }
+.wx-ready-art { position: relative; background: var(--wx-ink); overflow: hidden; }
+.wx-ready-art span {
+  position: absolute; inset: 12% 0; opacity: .9;
+  background: repeating-linear-gradient(var(--wx-paper) 0 3px, transparent 3px 16px);
+  -webkit-mask: radial-gradient(60% 40% at 50% 50%, transparent 0 18%, #000 60%); mask: radial-gradient(60% 40% at 50% 50%, transparent 0 18%, #000 60%);
+  animation: wx-drift 4s ease-in-out infinite alternate;
+}
+@keyframes wx-drift { to { background-position: 0 16px; } }
+
+/* ---------- player ---------- */
+.wx-player { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: clamp(24px, 3vw, 56px); padding: 24px; background: #0a0a0a; color: var(--wx-paper); }
+.wx-screen {
+  position: relative; flex: none; height: min(100%, calc((100vw - 420px) * 16 / 9)); aspect-ratio: 9 / 16;
+  container-type: size; overflow: hidden; border-radius: 14px; cursor: pointer; touch-action: none; user-select: none; outline: none;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+}
+.wx-screen:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--wx-lime), 0 30px 80px rgba(0, 0, 0, .55); }
+.wx-gl, .wx-ov { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wx-err { position: absolute; inset: 0; display: grid; place-items: center; padding: 10cqw; margin: 0; text-align: center; font: 400 3cqw/1.5 var(--wx-mono); background: #0a0a0a; color: var(--wx-paper); }
+.wx-snd { display: none; position: absolute; z-index: 3; right: 4cqw; top: 9.6cqw; padding: 1.5cqw; background: none; border: 0; cursor: pointer; font: 400 2cqw var(--wx-mono) !important; letter-spacing: .2em; opacity: .6; }
+.wx-endbar { display: none; }
+
+.wx-rail { width: 330px; max-height: 100%; overflow: auto; display: flex; flex-direction: column; gap: 22px; padding-right: 4px; scrollbar-width: thin; }
+.wx-rail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.wx-rail-head b { font-weight: 600; font-size: 26px; letter-spacing: -.04em; }
+.wx-rail-head span { font: 400 12px var(--wx-mono); letter-spacing: .16em; opacity: .7; text-transform: uppercase; }
+.wx-pages { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.wx-pages button {
+  width: 100%; display: flex; gap: 12px; align-items: baseline; text-align: left; padding: 7px 10px; border: 0; border-radius: 8px;
+  background: none; cursor: pointer; font-size: 14px; line-height: 1.3; opacity: .55; transition: opacity .2s, background .2s;
+}
+.wx-pages button span { font: 400 11px var(--wx-mono); letter-spacing: .1em; opacity: .8; }
+.wx-pages button:hover, .wx-pages button.is-seen { opacity: .85; }
+.wx-pages button.is-current { opacity: 1; background: rgba(226, 220, 206, .1); box-shadow: inset 3px 0 0 var(--wx-lime); }
+.wx-nav { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.wx-btn {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid currentColor; background: none; cursor: pointer; text-align: left; font-weight: 600; font-size: 15px; letter-spacing: -.01em;
+  transition: background .15s, color .15s;
+}
+.wx-nav .wx-btn { align-items: center; padding: 10px; font-size: 14px; }
+.wx-btn small { font: 400 11.5px/1.45 var(--wx-mono); letter-spacing: .02em; opacity: .75; }
+.wx-btn:hover:not(:disabled) { background: rgba(226, 220, 206, .12); }
+.wx-btn:disabled { opacity: .4; cursor: default; }
+.wx-btn-solid { background: var(--wx-paper); color: var(--wx-ink) !important; border-color: var(--wx-paper); }
+.wx-btn-solid:hover:not(:disabled) { background: var(--wx-lime) !important; border-color: var(--wx-lime); }
+.wx-save { display: flex; flex-direction: column; gap: 8px; }
+.wx-save h2, .wx-sheet h2 { margin: 0 0 4px; font-weight: 600; font-size: 20px; letter-spacing: -.03em; }
+.wx-keys, .wx-note { margin: 0; font: 400 12px/1.6 var(--wx-mono); opacity: .7; }
+
+/* ---------- dialog ---------- */
+.wx-dialog { width: min(460px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 16px; background: var(--wx-paper); color: var(--wx-ink); }
+.wx-dialog::backdrop { background: rgba(0, 0, 0, .65); }
+.wx-dialog .wx-btn:hover:not(:disabled) { background: rgba(1, 1, 1, .06); }
+.wx-dialog .wx-btn-solid { background: var(--wx-ink); color: var(--wx-paper) !important; border-color: var(--wx-ink); }
+.wx-dialog .wx-btn-solid:hover:not(:disabled) { background: #1f3bff !important; border-color: #1f3bff; }
+.wx-sheet { display: flex; flex-direction: column; gap: 10px; padding: 24px; margin: 0; }
+.wx-sheet .wx-note { opacity: .8; }
+.wx-progress { width: 100%; height: 8px; appearance: none; border: 0; border-radius: 4px; background: rgba(1, 1, 1, .12); overflow: hidden; }
+.wx-progress::-webkit-progress-bar { background: rgba(1, 1, 1, .12); }
+.wx-progress::-webkit-progress-value { background: var(--wx-ink); transition: width .2s; }
+.wx-progress::-moz-progress-bar { background: var(--wx-ink); }
+.wx-status { margin: 0; font: 400 13px var(--wx-mono); }
+.wx-sheet .wx-link { align-self: flex-start; margin-top: 6px; }
+
+/* ---------- phones: the story owns the screen ---------- */
+@media (max-width: 899px) {
+  .wx-ready { grid-template-columns: 1fr; }
+  .wx-ready-art { display: none; }
+  .wx-ready-copy { justify-content: flex-end; padding-bottom: 12vh; }
+  .wx-player { padding: 0; gap: 0; }
+  .wx-screen { height: min(100dvh, calc(100vw * 16 / 9)); border-radius: 0; box-shadow: none; }
+  .wx-rail { display: none; }
+  .wx-snd { display: block; }
+  .wx-screen.wx-final .wx-endbar { display: flex; position: absolute; z-index: 3; left: 6cqw; right: 6cqw; top: 23.5cqh; gap: 2cqw; }
+  .wx-endbar .wx-btn { align-items: center; padding: 2.6cqw; font-size: 3.4cqw; border-radius: 2cqw; }
+  .wx-endbar .wx-btn-solid { background: var(--wx-ink); color: var(--wx-paper) !important; border-color: var(--wx-ink); }
+  .wx-dialog { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 18px 18px 0 0; }
+}

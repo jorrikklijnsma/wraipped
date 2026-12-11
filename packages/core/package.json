@@ -1,0 +1,9 @@
+{
+  "name": "@wraipped/core",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reads ChatGPT and Claude exports and turns them into a Wraipped story. No dependencies, runs in browsers and Node.",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "license": "MIT"
+}

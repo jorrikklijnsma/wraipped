@@ -1,0 +1,5 @@
+# Your data stays out of git.
+exports/*
+!exports/.gitkeep
+.wraipped/
+wraipped-*.html

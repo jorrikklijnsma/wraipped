@@ -1,0 +1,8 @@
+{
+  "paper": { "hex": "#E2DCCE", "use": "Background of light pages, the site" },
+  "ink": { "hex": "#010101", "use": "Text, lines, dark pages" },
+  "ultra": { "hex": "#030BFF", "use": "Accent, the Claude page, links on paper" },
+  "lime": { "hex": "#90FF0C", "use": "Highlights on ink, the CTA band, the lens dot" },
+  "pink": { "hex": "#FF73A2", "use": "Card pages only" },
+  "vermilion": { "hex": "#FF1206", "use": "Card pages and errors" }
+}
